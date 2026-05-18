@@ -16,25 +16,24 @@ def skapa_ansikte(ogon, mun, ram):
         str: Ansiktet som en sträng, t.ex. "(o_o)"
     """
     # TODO: Implementera funktionen
-    # Tips: return ram[0] + ogon + mun + ogon + ram[1]
-    pass
+    return ram[0] + ogon + mun + ogon + ram[1]
+    
 
 
 def slumpa_ansikte():
     """
     Skapar ett slumpmässigt ansikte.
-    
-    Returnerar:
-        str: Ett slumpmässigt ansikte
     """
-    # TODO: Välj slumpmässiga delar från listorna nedan
-    # ogon_lista = ["o", "-", "^", "x", "T", ">", "@"]
-    # mun_lista = ["_", "o", "^", "x", "T"]
-    # ram_lista = ["()", "[]", "{}", "<>", "()]", "[)"]
     
-    # Tips: Använd random.choice(lista) för varje del
-    # Tips: Anropa skapa_ansikte() med de slumpade delarna
-    pass
+    ogon_lista = ["o", "-", "^", "x", "T", ">", "@"]
+    mun_lista = ["_", "o", "^", "x", "T"]
+    ram_lista = ["()", "[]", "{}", "<>", "()]", "[)"]
+    
+    ogon = random.choice(ogon_lista)
+    mun = random.choice(mun_lista)
+    ram = random.choice(ram_lista)
+    
+    return skapa_ansikte(ogon, mun, ram)
 
 
 # === FUNKTIONER FÖR KLUSTER ===
@@ -46,32 +45,30 @@ def skriv_ut_kluster(bredd, hojd, ansikte):
     Parametrar:
         bredd (int): Antal ansikten per rad
         hojd (int): Antal rader
-        ansikte (str): Ansiktet som ska upprepas
+        ansikte (str): Ansiktet som ska skrivas ut
     """
-    # TODO: Implementera funktionen
-    # Tips: Använd nästlade loopar (for rad in range(hojd): for kolumn in range(bredd))
-    # Tips: print(ansikte, end=" ") för att skriva ut på samma rad
-    # Tips: print() efter innerloopen för att byta rad
-    pass
+    for rad in range(hojd):
+        for kolumn in range(bredd):
+            print(ansikte, end=" ")
+        print()  
 
 
 def skriv_ut_slumpkluster(bredd, hojd):
     """
-    Skriver ut ett kluster (rutnät) med slumpade ansikten.
+    Skriver ut ett kluster med slumpade ansikten.
     
     Parametrar:
         bredd (int): Antal ansikten per rad
         hojd (int): Antal rader
     """
-    # TODO: Implementera funktionen
-    # Tips: Använd nästlade loopar
-    # Tips: Anropa slumpa_ansikte() för varje position
-    pass
+    for rad in range(hojd):
+        for kolumn in range(bredd):
+            print(slumpa_ansikte(), end=" ")
+        print()  
 
 
 # === MENYFUNKTIONER ===
 
-# Listor för användarval (används i menyval 1)
 ogon_alternativ = ["o", "-", "^", "x", "T", ">", "@"]
 mun_alternativ = ["_", "o", "^", "x", "T"]
 ram_alternativ = ["()", "[]", "{}", "<>", "()]", "[)"]
@@ -79,51 +76,83 @@ ram_alternativ = ["()", "[]", "{}", "<>", "()]", "[)"]
 
 def skapa_eget_ansikte():
     """
-    Låter användaren designa ett eget ansikte genom menyval.
-    Skriver ut resultatet.
+    Låter användaren designa ett eget ansikte.
     """
-    # TODO: Implementera funktionen
-    # 1. Visa meny för ögon (nummer + tecken)
-    # 2. Fråga efter val (1-7)
-    # 3. Gör samma för mun (1-5)
-    # 4. Gör samma för ram (1-6)
-    # 5. Anropa skapa_ansikte() och skriv ut resultatet
-    pass
+    print("\nVälj ögon:")
+    for i, oga in enumerate(ogon_alternativ, start=1):
+        print(f"{i}. {oga}")
+
+    ogon_val = int(input("Val: ")) - 1
+
+    print("\nVälj mun:")
+    for i, mun in enumerate(mun_alternativ, start=1):
+        print(f"{i}. {mun}")
+
+    mun_val = int(input("Val: ")) - 1
+
+    print("\nVälj ram:")
+    for i, ram in enumerate(ram_alternativ, start=1):
+        print(f"{i}. {ram}")
+
+    ram_val = int(input("Val: ")) - 1
+
+    ansikte = skapa_ansikte(
+        ogon_alternativ[ogon_val],
+        mun_alternativ[mun_val],
+        ram_alternativ[ram_val]
+    )
+
+    print("\nDitt ansikte:")
+    print(ansikte)
+
+    return ansikte
 
 
 def skapa_kluster():
     """
     Låter användaren skapa ett kluster med samma ansikte.
-    Först väljer eller skapar användaren ett ansikte.
     """
-    # TODO: Implementera funktionen
-    # 1. Fråga: Vill du använda ett befintligt ansikte eller skapa nytt?
-    # 2. Om nytt: anropa skapa_eget_ansikte() eller skapa_ansikte() direkt
-    # 3. Fråga efter bredd och höjd
-    # 4. Anropa skriv_ut_kluster()
-    pass
+    print("\n1. Skapa eget ansikte")
+    print("2. Använd slumpat ansikte")
+
+    val = input("Val: ")
+
+    if val == "1":
+        ansikte = skapa_eget_ansikte()
+    else:
+        ansikte = slumpa_ansikte()
+        print(f"Slumpat ansikte: {ansikte}")
+
+    bredd = int(input("Ange bredd: "))
+    hojd = int(input("Ange höjd: "))
+
+    skriv_ut_kluster(bredd, hojd, ansikte)
 
 
 def visa_slump_ansikte():
-    """Visar ett slumpmässigt ansikte."""
-    # TODO: Anropa slumpa_ansikte() och skriv ut resultatet
-    pass
+    """
+    Visar ett slumpmässigt ansikte.
+    """
+    print("\nSlumpat ansikte:")
+    print(slumpa_ansikte())
 
 
 def visa_slumpkluster():
     """
-    Låter användaren skapa ett kluster med slumpade ansikten.
-    Frågar efter bredd och höjd.
+    Skapar ett kluster med slumpade ansikten.
     """
-    # TODO: Fråga efter bredd och höjd
-    # TODO: Anropa skriv_ut_slumpkluster()
-    pass
+    bredd = int(input("Ange bredd: "))
+    hojd = int(input("Ange höjd: "))
+
+    skriv_ut_slumpkluster(bredd, hojd)
 
 
 # === HUVUDPROGRAM ===
 
 def huvudprogram():
-    """Huvudprogrammet som styr menyn och programflödet."""
+    """
+    Huvudprogrammet som styr menyn.
+    """
     while True:
         print("\n--- ASCII-ANSIKTEN ---")
         print("1. Skapa eget ansikte")
@@ -131,70 +160,29 @@ def huvudprogram():
         print("3. Slumpa ett ansikte")
         print("4. Slumpa kluster (blandade ansikten)")
         print("5. Avsluta")
-        
+
         val = input("Välj: ")
-        
+
         if val == "1":
             skapa_eget_ansikte()
+
         elif val == "2":
             skapa_kluster()
+
         elif val == "3":
             visa_slump_ansikte()
+
         elif val == "4":
             visa_slumpkluster()
+
         elif val == "5":
             print("Hej då!")
             break
+
         else:
             print("Ogiltigt val, försök igen.")
 
-
-# === EXTRA FUNKTIONER FÖR UTMANINGAR ===
-
-def farglagg_ansikte(ansikte, farg_kod):
-    """
-    Lägger till ANSI-färgkoder runt ett ansikte.
-    
-    Parametrar:
-        ansikte (str): Ansiktet som ska färgläggas
-        farg_kod (str): ANSI-färgkod (t.ex. "\033[91m")
-    
-    Returnerar:
-        str: Ansikte med färgkoder
-    """
-    # TODO: return farg_kod + ansikte + "\033[0m"
-    pass
-
-
-def spara_ansikte_till_json(ansikte, filnamn="sparade_ansikten.json"):
-    """Sparar ett ansikte till en JSON-fil."""
-    # TODO: Importera json
-    # TODO: Ladda befintlig lista, lägg till nytt ansikte, spara
-    pass
-
-
-def ladda_ansikten_fran_json(filnamn="sparade_ansikten.json"):
-    """Laddar sparade ansikten från en JSON-fil."""
-    # TODO: Använd json.load() och returnera listan
-    pass
-
-
-# === TURTLE-UTMANING (FÖR DIG MED TURTLE) ===
-
-def rita_ansikte_med_turtle(ogon, mun, ram):
-    """
-    EXTRA UTMANING: Ritar ett ansikte med Turtle-grafik istället för ASCII.
-    Detta är för de som har tillgång till Turtle-biblioteket.
-    """
-    # TODO: Importera turtle
-    # TODO: Skapa en turtle
-    # TODO: Rita två cirklar som ögon
-    # TODO: Rita en båge som mun
-    # TODO: Rita en cirkel som huvud (ram)
-    # TODO: turtle.done()
-    pass
-
-
-# Starta programmet om filen körs direkt
 if __name__ == "__main__":
     huvudprogram()
+
+
